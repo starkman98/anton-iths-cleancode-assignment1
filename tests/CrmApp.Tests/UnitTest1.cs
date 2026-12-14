@@ -33,6 +33,16 @@ public class PricingTests
 
         Assert.Equal(105, result);
     }
+
+    [Fact]
+    public void Unknown_customer_gets_standard_pricing()
+    {
+        var customer = new Customer { Type = "Unknown" };
+
+        var result = Pricing.Calc(customer, 100);
+
+        Assert.Equal(125, result);
+    }
 }
 
 public class HelpersTests
@@ -47,6 +57,12 @@ public class HelpersTests
     public void Email_with_only_at_sign_is_accepted()
     {
         Assert.True(Helpers.IsValidEmail("@"));
+    }
+
+    [Fact]
+    public void Email_without_at_sign_is_rejected()
+    {
+        Assert.False(Helpers.IsValidEmail("anna.example.test"));
     }
 
     [Fact]
@@ -110,6 +126,16 @@ public class CrmServiceTests
 
         Assert.Equal(ids.Count, ids.Distinct().Count());
     }
+
+    [Fact]
+    public void Archive_sets_standard_customer_status_to_archived()
+    {
+        _svc.Archive(1);
+
+        var customer = Assert.IsType<Customer>(_svc.GetById(1));
+        Assert.Equal("Arkiverad", customer.Status);
+    }
+
 
     [Fact]
     public void Archiving_a_premium_customer_is_not_supported()
