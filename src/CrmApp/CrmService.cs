@@ -1,3 +1,5 @@
+using CrmApp.Models;
+
 namespace CrmApp;
 
 public interface ICrmService

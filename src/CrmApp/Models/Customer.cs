@@ -1,4 +1,4 @@
-namespace CrmApp;
+namespace CrmApp.Models;
 
 public class Customer
 {
@@ -14,21 +14,4 @@ public class Customer
     {
         Status = "Arkiverad";
     }
-}
-
-public class PremiumCustomer : Customer
-{
-    public override void Archive()
-    {
-        throw new NotSupportedException("Premiumkunder kan inte arkiveras");
-    }
-}
-
-public class Note
-{
-    public int Id { get; set; }
-    public int CustomerId { get; set; }
-    public string Text { get; set; } = "";
-    public DateTime Due { get; set; }
-    public bool Done { get; set; }
 }
