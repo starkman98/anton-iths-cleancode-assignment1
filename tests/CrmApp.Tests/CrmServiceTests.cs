@@ -1,4 +1,5 @@
 using CrmApp.Models;
+using CrmApp.Services;
 
 namespace CrmApp.Tests;
 
