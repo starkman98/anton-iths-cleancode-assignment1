@@ -1,0 +1,91 @@
+using CrmApp.Models;
+using CrmApp.Repositories;
+using CrmApp.Services;
+
+namespace CrmApp.Tests;
+
+[Collection("Store")]
+public class CustomerServiceTests
+{
+    private readonly CustomerService _sut;
+
+    public CustomerServiceTests()
+    {
+        var store = new Store
+        {
+            Customers = new List<Customer>
+            {
+                new Customer { Id = 1, Name = "Anna Exempel", Email = "anna@example.test", Company = "Exempel AB", DealValue = 1250.10 },
+                new PremiumCustomer { Id = 2, Name = "Bo Testsson", Email = "bo@example.test", Company = "Testbolaget", Type = "Premium", DealValue = 980.20 }
+            },
+            Notes = new List<Note>()
+        };
+
+        var repo = new InMemoryCrmRepository(store);
+        _sut = new CustomerService(repo);
+    }
+
+    [Fact]
+    public void Search_finds_customer_by_company()
+    {
+        var result = _sut.SearchCustomers("testbolaget");
+
+        Assert.Single(result);
+    }
+
+    [Fact]
+    public void Search_finds_customer_by_name_in_any_case()
+    {
+        var result = _sut.SearchCustomers("anna");
+
+        Assert.Single(result);
+    }
+
+    [Fact]
+    public void Add_after_delete_gives_the_new_customer_id_3()
+    {
+        _sut.AddCustomer(new Customer { Name = "Cecilia", Email = "cecilia@example.test" });
+        _sut.DeleteCustomer(2);
+
+        var newCustomer = new Customer { Name = "David", Email = "david@example.test" };
+        _sut.AddCustomer(newCustomer);
+
+        Assert.Equal(3, newCustomer.Id);
+    }
+
+    [Fact]
+    public void Add_gives_every_customer_a_unique_id()
+    {
+        _sut.DeleteCustomer(1);
+        _sut.AddCustomer(new Customer { Name = "Erik", Email = "erik@example.test" });
+        _sut.AddCustomer(new Customer { Name = "Frida", Email = "frida@example.test" });
+
+        var ids = _sut.GetAllCustomers().Select(c => c.Id).ToList();
+
+        Assert.Equal(ids.Count, ids.Distinct().Count());
+    }
+
+    [Fact]
+    public void Archive_sets_standard_customer_status_to_archived()
+    {
+        _sut.ArchiveCustomer(1);
+
+        var customer = Assert.IsType<Customer>(_sut.GetCustomerById(1));
+        Assert.Equal("Arkiverad", customer.Status);
+    }
+
+
+    [Fact]
+    public void Archiving_a_premium_customer_is_not_supported()
+    {
+        Assert.Throws<NotSupportedException>(() => _sut.ArchiveCustomer(2));
+    }
+
+    [Fact]
+    public void Total_value_is_the_sum_of_all_deals()
+    {
+        var total = _sut.GetTotalValue();
+
+        Assert.Equal(2230.3, total);
+    }
+}
