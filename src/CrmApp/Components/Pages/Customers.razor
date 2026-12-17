@@ -1,6 +1,8 @@
 @using CrmApp.Models
 @using CrmApp.Services
 
+@inject ICustomerService CustomerService
+
 @page "/"
 @page "/customers"
 @rendermode InteractiveServer
@@ -66,7 +68,6 @@
 <pre>@stats</pre>
 
 @code {
-    private ICrmService svc = new CrmService();
     private List<Customer> all = new();
     private List<Customer> pageItems = new();
     private string search = "";
@@ -85,9 +86,9 @@
 
     private void Load()
     {
-        all = svc.GetAll();
-        total = svc.GetTotalValue();
-        stats = svc.Stats();
+        all = CustomerService.GetAllCustomers();
+        total = CustomerService.GetTotalValue();
+        stats = CustomerService.CustomerStats();
         Paginate();
     }
 
@@ -98,7 +99,7 @@
 
     private void DoSearch()
     {
-        all = svc.Search(search);
+        all = CustomerService.SearchCustomers(search);
         page = 0;
         Paginate();
     }
@@ -133,13 +134,13 @@
 
     private void Archive(int id)
     {
-        svc.Archive(id);
+        CustomerService.ArchiveCustomer(id);
         Load();
     }
 
     private void Remove(int id)
     {
-        svc.Delete(id);
+        CustomerService.DeleteCustomer(id);
         Load();
     }
 
@@ -165,13 +166,13 @@
                             tmp.Type = type;
                             tmp.Status = "Lead";
                             tmp.DealValue = dealValue;
-                            svc.Add(tmp);
-                            svc.SendWelcomeMail(tmp);
+                            CustomerService.AddCustomer(tmp);
+                            CustomerService.SendWelcomeMail(tmp);
                         }
                         catch { }
                         msg = "Sparat!";
                         name = ""; email = ""; company = ""; dealValue = 0;
-                        stats = svc.Stats();
+                        stats = CustomerService.CustomerStats();
                         Load();
                     }
                     else { msg = "Ogiltig e-post"; }
