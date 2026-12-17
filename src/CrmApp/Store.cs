@@ -2,9 +2,9 @@ using CrmApp.Models;
 
 namespace CrmApp;
 
-public static class Store
+public class Store
 {
-    public static List<Customer> Customers = new()
+    public List<Customer> Customers = new()
     {
         new Customer { Id = 1, Name = "Anna Exempel", Email = "anna@example.test", Company = "Exempel AB", Type = "Standard", Status = "Active", DealValue = 1250.10 },
         new PremiumCustomer { Id = 2, Name = "Bo Testsson", Email = "bo@example.test", Company = "Testbolaget", Type = "Premium", Status = "Active", DealValue = 980.20 },
@@ -19,7 +19,7 @@ public static class Store
         new Customer { Id = 11, Name = "Johanna Tänkt", Email = "johanna@example.test", Company = "Tänkt Konsult", Type = "Premium", Status = "Lead", DealValue = 1800 },
     };
 
-    public static List<Note> Notes = new()
+    public List<Note> Notes = new()
     {
         new Note { Id = 1, CustomerId = 1, Text = "Ring om offerten", Due = DateTime.Today.AddDays(-2) },
         new Note { Id = 2, CustomerId = 3, Text = "Skicka avtal", Due = DateTime.Today },
