@@ -76,9 +76,15 @@ public class CustomerServiceTests
 
 
     [Fact]
-    public void Archiving_a_premium_customer_is_not_supported()
+    public void Archive_leaves_premium_customer_status_unchanged()
     {
-        Assert.Throws<NotSupportedException>(() => _sut.ArchiveCustomer(2));
+        var customer = Assert.IsType<PremiumCustomer>(_sut.GetCustomerById(2));
+        var originalStatus = customer.Status;
+
+        _sut.ArchiveCustomer(2);
+
+        var storedCustomer = Assert.IsType<PremiumCustomer>(_sut.GetCustomerById(2));
+        Assert.Equal(originalStatus, storedCustomer.Status);
     }
 
     [Fact]
