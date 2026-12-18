@@ -21,8 +21,13 @@ public class CustomerService : ICustomerService
         _repo.AddCustomer(c);
     }
 
-    public void ArchiveCustomer(int id)
-        => _repo.GetCustomerById(id)?.Archive();
+    public ArchiveResult ArchiveCustomer(int id) =>
+        _repo.GetCustomerById(id)?.TryArchive() switch
+        {
+            true => ArchiveResult.Archived,
+            false => ArchiveResult.NotAllowed,
+            null => ArchiveResult.NotFound
+        };
 
     public string CustomerStats()
     {

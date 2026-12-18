@@ -85,6 +85,8 @@ public class CustomerServiceTests
 
         var storedCustomer = Assert.IsType<PremiumCustomer>(_sut.GetCustomerById(2));
         Assert.Equal(originalStatus, storedCustomer.Status);
+        var result = _sut.ArchiveCustomer(2);
+        Assert.Equal(ArchiveResult.NotAllowed, result);
     }
 
     [Fact]

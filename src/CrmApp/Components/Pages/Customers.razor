@@ -137,7 +137,13 @@
 
     private void Archive(int id)
     {
-        CustomerService.ArchiveCustomer(id);
+        msg = CustomerService.ArchiveCustomer(id) switch
+        {
+            ArchiveResult.Archived => "Kunden arkiverades.",
+            ArchiveResult.NotAllowed => "Denna kundtypen kan inte arkiveras.",
+            _ => "Kunden hittades inte."
+        };
+
         Load();
     }
 

@@ -9,7 +9,7 @@ public interface ICustomerService
     void AddCustomer(Customer c);
     void UpdateCustomer(Customer c);
     void DeleteCustomer(int id);
-    void ArchiveCustomer(int id);
+    ArchiveResult ArchiveCustomer(int id);
     List<Customer> SearchCustomers(string search);
     double GetTotalValue();
     void SendWelcomeMail(Customer c);
