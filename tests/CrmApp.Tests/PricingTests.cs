@@ -9,7 +9,8 @@ public class PricingTests
     [
         new StandardPricingRule(),
         new PremiumPricingRule(),
-        new VipPricingRule()
+        new VipPricingRule(),
+        new NewPricingRule()
     ]);
 
     [Fact]

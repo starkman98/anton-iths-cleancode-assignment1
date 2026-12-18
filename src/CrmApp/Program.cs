@@ -23,6 +23,7 @@ builder.Services.AddScoped<INoteService, NoteService>();
 builder.Services.AddSingleton<IPricingRule, StandardPricingRule>();
 builder.Services.AddSingleton<IPricingRule, PremiumPricingRule>();
 builder.Services.AddSingleton<IPricingRule, VipPricingRule>();
+builder.Services.AddSingleton<IPricingRule, NewPricingRule>();
 builder.Services.AddSingleton<Pricing>();
 
 var app = builder.Build();
