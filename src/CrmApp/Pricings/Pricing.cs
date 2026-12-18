@@ -1,5 +1,4 @@
 using CrmApp.Models;
-using CrmApp.Pricing.Pricings;
 
 namespace CrmApp.Pricings;
 

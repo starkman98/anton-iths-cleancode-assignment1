@@ -1,4 +1,4 @@
-namespace CrmApp.Pricing.Pricings;
+namespace CrmApp.Pricings;
 
 public class StandardPricingRule : IPricingRule
 {

@@ -1,10 +1,8 @@
 using CrmApp;
 using CrmApp.Components;
-using CrmApp.Pricing.Pricings;
 using CrmApp.Pricings;
 using CrmApp.Repositories;
 using CrmApp.Services;
-using System.Security.Principal;
 
 var builder = WebApplication.CreateBuilder(args);
 

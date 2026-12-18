@@ -1,4 +1,4 @@
-namespace CrmApp.Pricing.Pricings;
+namespace CrmApp.Pricings;
 
 public static class PricingRates
 {
