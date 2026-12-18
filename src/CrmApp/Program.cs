@@ -1,7 +1,10 @@
 using CrmApp;
 using CrmApp.Components;
+using CrmApp.Pricing.Pricings;
+using CrmApp.Pricings;
 using CrmApp.Repositories;
 using CrmApp.Services;
+using System.Security.Principal;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -18,6 +21,11 @@ builder.Services.AddSingleton<INoteRepository>(
 
 builder.Services.AddScoped<ICustomerService, CustomerService>();
 builder.Services.AddScoped<INoteService, NoteService>();
+
+builder.Services.AddSingleton<IPricingRule, StandardPricingRule>();
+builder.Services.AddSingleton<IPricingRule, PremiumPricingRule>();
+builder.Services.AddSingleton<IPricingRule, VipPricingRule>();
+builder.Services.AddSingleton<Pricing>();
 
 var app = builder.Build();
 
