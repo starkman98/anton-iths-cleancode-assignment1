@@ -43,6 +43,16 @@ public class PricingTests
     }
 
     [Fact]
+    public void New_customer_gets_15_percent_of_total_after_vat()
+    {
+        var customer = new Customer { Type = "New" };
+
+        var result = _pricing.Calc(customer, 100);
+
+        Assert.Equal(106.25, result);
+    }
+
+    [Fact]
     public void Unknown_customer_gets_standard_pricing()
     {
         var customer = new Customer { Type = "Unknown" };
