@@ -1,0 +1,46 @@
+using CrmApp.Models;
+using CrmApp.Repositories;
+using CrmApp.Services;
+
+namespace CrmApp.Tests;
+
+
+public class NoteServiceTests
+{
+    private readonly NoteService _sut;
+    private readonly Store _store;
+
+    public NoteServiceTests()
+    {
+        _store = new Store
+            {
+                Customers = [],
+                Notes = []
+            };
+
+        var repo = new InMemoryCrmRepository(_store);
+        _sut = new NoteService(repo);
+    }
+
+    [Theory]
+    [InlineData("")]
+    [InlineData(" ")]
+    public void Create_invalid_note_fails(string text)
+    {
+        var note = new Note { Id = 1, Text = text };
+        _sut.AddNote(note);
+
+        Assert.Empty(_store.Notes);
+    }
+
+    [Theory]
+    [InlineData("Test valid note")]
+    [InlineData(" Another valid note ")]
+    public void Create_valid_note_succeeds(string text)
+    {
+        var note = new Note { Id = 1, Text = text };
+        _sut.AddNote(note);
+
+        Assert.NotEmpty(_store.Notes);
+    }
+}
