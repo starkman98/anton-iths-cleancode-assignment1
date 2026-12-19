@@ -26,18 +26,22 @@ public class CustomerServiceTests
         _sut = new CustomerService(repo, repo);
     }
 
-    [Fact]
-    public void Search_finds_customer_by_company()
+    [Theory]
+    [InlineData("testbolaget")]
+    [InlineData("Testbolaget")]
+    public void Search_finds_customer_by_company(string search)
     {
-        var result = _sut.SearchCustomers("testbolaget");
+        var result = _sut.SearchCustomers(search);
 
         Assert.Single(result);
     }
 
-    [Fact]
-    public void Search_finds_customer_by_name_in_any_case()
+    [Theory]
+    [InlineData("Anna")]
+    [InlineData("anna")]
+    public void Search_finds_customer_by_name_in_any_case(string search)
     {
-        var result = _sut.SearchCustomers("anna");
+        var result = _sut.SearchCustomers(search);
 
         Assert.Single(result);
     }
