@@ -4,6 +4,8 @@ namespace CrmApp;
 
 public class Store
 {
+    private int _lastCustomerId;
+    private int _lastNoteId;
     public List<Customer> Customers = new()
     {
         new Customer { Id = 1, Name = "Anna Exempel", Email = "anna@example.test", Company = "Exempel AB", Type = "Standard", Status = "Active", DealValue = 1250.10 },
@@ -26,4 +28,13 @@ public class Store
         new Note { Id = 3, CustomerId = 8, Text = "Boka möte", Due = DateTime.Today.AddDays(3) },
         new Note { Id = 4, CustomerId = 2, Text = "Följ upp faktura", Due = DateTime.Today.AddDays(1) },
     };
+
+    public Store()
+    {
+        _lastCustomerId = Customers.Max(c => c.Id);
+        _lastNoteId = Notes.Max(n => n.Id);
+    }
+
+    public int NextCustomerId() => ++_lastCustomerId;
+    public int NextNoteId() => ++_lastNoteId;
 }

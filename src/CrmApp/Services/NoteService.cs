@@ -13,10 +13,8 @@ public class NoteService : INoteService
     }
 
     public void AddNote(Note n)
-    {
-        n.Id = _repo.GetAllNotes().Count + 1;
-        _repo.AddNote(n);
-    }
+        => _repo.AddNote(n);
+
 
     public void DeleteNote(int id)
         => _repo.DeleteNote(id);

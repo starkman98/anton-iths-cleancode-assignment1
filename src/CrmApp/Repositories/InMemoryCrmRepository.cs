@@ -11,7 +11,10 @@ public class InMemoryCrmRepository : ICustomerRepository, INoteRepository
         _store = store;
     }
     public void AddCustomer(Customer c)
-        => _store.Customers.Add(c);
+    {
+        c.Id = _store.NextCustomerId();
+        _store.Customers.Add(c);
+    }
 
     public void DeleteCustomer(int id)
         => _store.Customers.Remove(GetCustomerById(id)!);
@@ -28,7 +31,10 @@ public class InMemoryCrmRepository : ICustomerRepository, INoteRepository
         .ToList();
 
     public void AddNote(Note n)
-        => _store.Notes.Add(n);
+    {
+        n.Id = _store.NextNoteId();
+        _store.Notes.Add(n);
+    }
 
     public List<Note> GetAllNotes()
         => _store.Notes.ToList();

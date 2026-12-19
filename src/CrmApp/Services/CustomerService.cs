@@ -19,7 +19,6 @@ public class CustomerService : ICustomerService
         if (_repo.GetAllCustomers().Any(x => x.Email == c.Email))
             throw new InvalidOperationException("E-post finns redan");
 
-        c.Id = _repo.GetAllCustomers().Count + 1;
         _repo.AddCustomer(c);
     }
 
