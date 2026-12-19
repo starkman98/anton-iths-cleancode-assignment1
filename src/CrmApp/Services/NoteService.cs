@@ -12,8 +12,8 @@ public class NoteService : INoteService
         _repo = repo;        
     }
 
-    public void AddNote(Note n)
-        => _repo.AddNote(n);
+    public bool AddNote(Note n)
+     => TryAddNote(n);
 
 
     public void DeleteNote(int id)
@@ -21,4 +21,13 @@ public class NoteService : INoteService
 
     public List<Note> GetAllNotes()
         => _repo.GetAllNotes();
+
+    public bool TryAddNote(Note note)
+    {
+        if (string.IsNullOrWhiteSpace(note.Text))
+            return false;
+
+        _repo.AddNote(note);
+        return true;
+    }
 }
