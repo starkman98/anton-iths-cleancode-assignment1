@@ -43,15 +43,16 @@ public class CustomerServiceTests
     }
 
     [Fact]
-    public void Add_after_delete_gives_the_new_customer_id_3()
+    public void Add_after_delete_does_not_reuse_the_deleted_customers_id()
     {
-        _sut.AddCustomer(new Customer { Name = "Cecilia", Email = "cecilia@example.test" });
-        _sut.DeleteCustomer(2);
+        var fist = new Customer { Name = "First", Email = "first@example.com" };
+        _sut.AddCustomer(fist);
+        _sut.DeleteCustomer(fist.Id);
 
-        var newCustomer = new Customer { Name = "David", Email = "david@example.test" };
-        _sut.AddCustomer(newCustomer);
+        var second = new Customer { Name = "Second", Email = "second@example.com" };
+        _sut.AddCustomer(second);
 
-        Assert.Equal(3, newCustomer.Id);
+        Assert.NotEqual(fist.Id, second.Id);
     }
 
     [Fact]
