@@ -8,10 +8,11 @@ namespace CrmApp.Tests;
 public class CustomerServiceTests
 {
     private readonly CustomerService _sut;
+    private readonly Store _store;
 
     public CustomerServiceTests()
     {
-        var store = new Store
+        _store = new Store
         {
             Customers = new List<Customer>
             {
@@ -21,8 +22,8 @@ public class CustomerServiceTests
             Notes = new List<Note>()
         };
 
-        var repo = new InMemoryCrmRepository(store);
-        _sut = new CustomerService(repo);
+        var repo = new InMemoryCrmRepository(_store);
+        _sut = new CustomerService(repo, repo);
     }
 
     [Fact]
@@ -95,5 +96,18 @@ public class CustomerServiceTests
         var total = _sut.GetTotalValue();
 
         Assert.Equal(2230.3, total);
+    }
+
+    [Fact]
+    public void Delete_customer_also_deletes_its_notes()
+    {
+        _store.Notes.Add(new Note { Id = 1, CustomerId = 1, Text = "Annas anteckning" });
+        _store.Notes.Add(new Note { Id = 2, CustomerId = 2, Text = "Bos anteckning" });
+
+        _sut.DeleteCustomer(1);
+
+        Assert.Null(_sut.GetCustomerById(1));
+        var remainingNote = Assert.Single(_store.Notes);
+        Assert.Equal(2, remainingNote.CustomerId);
     }
 }

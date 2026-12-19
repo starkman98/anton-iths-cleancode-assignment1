@@ -6,10 +6,12 @@ namespace CrmApp.Services;
 public class CustomerService : ICustomerService
 {
     private readonly ICustomerRepository _repo;
+    private readonly INoteRepository _noteRepo;
 
-    public CustomerService(ICustomerRepository repo)
+    public CustomerService(ICustomerRepository repo, INoteRepository noteRepo)
     {
         _repo = repo;
+        _noteRepo = noteRepo;
     }
 
     public void AddCustomer(Customer c)
@@ -48,7 +50,10 @@ public class CustomerService : ICustomerService
     }
 
     public void DeleteCustomer(int id)
-        => _repo.DeleteCustomer(id);
+    {
+        _noteRepo.DeleteNotesForCustomer(id);
+        _repo.DeleteCustomer(id);
+    }
 
     public string ExportCsv()
     {

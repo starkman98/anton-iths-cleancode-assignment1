@@ -35,4 +35,7 @@ public class InMemoryCrmRepository : ICustomerRepository, INoteRepository
 
     public void DeleteNote(int id)
         => _store.Notes.Remove(_store.Notes.FirstOrDefault(n => n.Id == id)!);
+
+    public void DeleteNotesForCustomer(int customerId)
+        => _store.Notes.RemoveAll(note => note.CustomerId == customerId);
 }
