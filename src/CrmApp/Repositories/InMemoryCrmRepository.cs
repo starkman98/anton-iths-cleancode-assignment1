@@ -27,7 +27,8 @@ public class InMemoryCrmRepository : ICustomerRepository, INoteRepository
 
     public List<Customer> SearchCustomers(string search)
         => _store.Customers.
-        Where(c => c.Name.Contains(search) || c.Company.Contains(search))
+        Where(c => c.Name.Contains(search, StringComparison.OrdinalIgnoreCase)
+        || c.Company.Contains(search, StringComparison.OrdinalIgnoreCase))
         .ToList();
 
     public void AddNote(Note n)
