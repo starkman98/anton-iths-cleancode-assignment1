@@ -36,6 +36,7 @@
     <input placeholder="Text" @bind="text" />
     <input type="date" @bind="due" />
     <button @onclick="Add">Lägg till</button>
+    <p style="color:red"><b>@msg</b></p>
 </div>
 
 @code {
@@ -44,7 +45,7 @@
     private int customerId = 1;
     private string text = "";
     private DateTime due = DateTime.Today;
-
+    private string msg = "";
     protected override void OnInitialized()
     {
         notes = NoteService.GetAllNotes();
@@ -53,7 +54,10 @@
 
     private void Add()
     {
-        NoteService.AddNote(new Note { CustomerId = customerId, Text = text, Due = due });
+        var result = NoteService.AddNote(new Note { CustomerId = customerId, Text = text, Due = due });
+
+        msg = result ? "" : "Ogiltig text";
+
         text = "";
         notes = NoteService.GetAllNotes();
     }
