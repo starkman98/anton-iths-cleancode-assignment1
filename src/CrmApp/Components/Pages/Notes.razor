@@ -54,9 +54,9 @@
 
     private void Add()
     {
-        var result = NoteService.AddNote(new Note { CustomerId = customerId, Text = text, Due = due });
+        var result = NoteService.TryAddNote(new Note { CustomerId = customerId, Text = text, Due = due });
 
-        msg = result ? "" : "Ogiltig text";
+        msg = result ? "" : "Misslyckades att lägga till anteckning, ladda om sidan och försök igen.";
 
         text = "";
         notes = NoteService.GetAllNotes();

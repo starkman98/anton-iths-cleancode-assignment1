@@ -6,15 +6,13 @@ namespace CrmApp.Services;
 public class NoteService : INoteService
 {
     private readonly INoteRepository _repo;
+    private readonly ICustomerRepository _customerRepo;
 
-    public NoteService(INoteRepository repo)
+    public NoteService(INoteRepository repo, ICustomerRepository customerRepo)
     {
-        _repo = repo;        
+        _repo = repo;
+        _customerRepo = customerRepo;
     }
-
-    public bool AddNote(Note n)
-     => TryAddNote(n);
-
 
     public void DeleteNote(int id)
         => _repo.DeleteNote(id);
@@ -24,8 +22,9 @@ public class NoteService : INoteService
 
     public bool TryAddNote(Note note)
     {
-        if (string.IsNullOrWhiteSpace(note.Text))
-            return false;
+        if (string.IsNullOrWhiteSpace(note.Text) ||
+            _customerRepo.GetCustomerById(note.CustomerId) is null)
+                return false;
 
         _repo.AddNote(note);
         return true;

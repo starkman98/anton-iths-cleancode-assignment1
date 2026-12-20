@@ -14,12 +14,12 @@ public class NoteServiceTests
     {
         _store = new Store
             {
-                Customers = [],
+                Customers = [ new Customer { Id = 0, Company = "Test", Email = "test@example.com", Name = "test" }],
                 Notes = []
             };
 
         var repo = new InMemoryCrmRepository(_store);
-        _sut = new NoteService(repo);
+        _sut = new NoteService(repo, repo);
     }
 
     [Theory]
@@ -28,7 +28,7 @@ public class NoteServiceTests
     public void Create_invalid_note_fails(string text)
     {
         var note = new Note { Id = 1, Text = text };
-        _sut.AddNote(note);
+        _sut.TryAddNote(note);
 
         Assert.Empty(_store.Notes);
     }
@@ -38,8 +38,8 @@ public class NoteServiceTests
     [InlineData(" Another valid note ")]
     public void Create_valid_note_succeeds(string text)
     {
-        var note = new Note { Id = 1, Text = text };
-        _sut.AddNote(note);
+        var note = new Note { Id = 1, CustomerId = 0, Text = text };
+        _sut.TryAddNote(note);
 
         Assert.NotEmpty(_store.Notes);
     }
@@ -48,7 +48,7 @@ public class NoteServiceTests
     public void Create_note_for_non_existing_customer_fails()
     {
         var note = new Note { CustomerId = 1, Text = "Test" };
-        _sut.AddNote(note);
+        _sut.TryAddNote(note);
         Assert.Empty(_store.Notes);
     }
 }
