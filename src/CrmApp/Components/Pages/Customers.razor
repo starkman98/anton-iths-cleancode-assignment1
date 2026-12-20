@@ -178,7 +178,11 @@
                             CustomerService.AddCustomer(tmp);
                             CustomerService.SendWelcomeMail(tmp);
                         }
-                        catch { }
+                        catch (Exception ex)
+                        {
+                            msg = ex.Message;
+                            return;
+                        }
                         msg = "Sparat!";
                         name = ""; email = ""; company = ""; dealValue = 0;
                         stats = CustomerService.CustomerStats();
