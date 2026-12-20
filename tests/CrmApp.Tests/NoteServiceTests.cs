@@ -43,4 +43,12 @@ public class NoteServiceTests
 
         Assert.NotEmpty(_store.Notes);
     }
+
+    [Fact]
+    public void Create_note_for_non_existing_customer_fails()
+    {
+        var note = new Note { CustomerId = 1, Text = "Test" };
+        _sut.AddNote(note);
+        Assert.Empty(_store.Notes);
+    }
 }
